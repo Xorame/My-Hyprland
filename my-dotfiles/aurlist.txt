@@ -1,0 +1,10 @@
+aurman
+dirb
+ffuf
+gnome-network-displays
+google-chrome
+java8-openjfx
+pycharm
+seclists
+telegram-cli-git
+yay
