@@ -1,0 +1,53 @@
+{
+    "position": "bottom",
+    "layer": "top",
+    "height": 35,
+    "margin-top": 10,
+    "margin-bottom": 10,
+    "margin-left": 50,
+    "margin-right": 50,
+    "modules-left": [
+        "custom/prev",
+        "custom/playpause",
+        "custom/next",
+        "pulseaudio"
+    ],
+    "modules-center": [
+        "custom/media"
+    ],
+    "modules-right": [],
+    "custom/prev": {
+        "format": "",
+        "on-click": "playerctl previous",
+        "tooltip": false
+    },
+    "custom/playpause": {
+        "format": " {} ",
+        "exec": "playerctl metadata --format {{ status }}",
+        "return-type": "json",
+        "interval": 1,
+        "on-click": "playerctl play-pause",
+        "tooltip": false
+    },
+    "custom/next": {
+        "format": "",
+        "on-click": "playerctl next",
+        "tooltip": false
+    },
+    "custom/media": {
+        "format": "🎧 {}",
+        "exec": "playerctl metadata --format {{ artist }} - {{ title }} || echo Nothing playing",
+        "interval": 1,
+        "on-click": "playerctl play-pause",
+        "tooltip": true,
+        "max-length": 80,
+        "justify": "center"
+    },
+    "pulseaudio": {
+        "format": " {volume}%",
+        "format-muted": " Muted",
+        "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+        "tooltip": false
+    }
+}
+
