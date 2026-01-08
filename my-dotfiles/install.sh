@@ -1,32 +1,35 @@
-#!/bin/bash
+printf "#!/bin/bash
 
-# 1. Установка yay (если вдруг ставим на чистый Arch)
+# 1. Клонируем репозиторий
+echo 'Клонируем репозиторий My-Hyprland...'
+git clone github.com /tmp/my_hypr
+# ПЕРЕХОДИМ В ПАПКУ, ГДЕ ЛЕЖАТ ФАЙЛЫ (твоя специфика)
+cd /tmp/my_hypr/my-dotfiles
+
+# 2. Установка yay
 if ! command -v yay &> /dev/null; then
     sudo pacman -S --needed base-devel git
     git clone aur.archlinux.org && cd yay && makepkg -si --noconfirm && cd .. && rm -rf yay
 fi
 
-# 2. Полное обновление и установка пакетов из списков
+# 3. Установка пакетов
 yay -Syu --noconfirm
 yay -S --needed --noconfirm - < pkglist.txt
 yay -S --needed --noconfirm - < aurlist.txt
 
-# 3. Копирование твоих конфигов
+# 4. Копирование конфигов
 mkdir -p ~/.config
 cp -r config/* ~/.config/
 
-# 4. Смена Shell на Fish (чтобы не пользоваться bash)
-sudo chsh -s /usr/bin/fish $USER
+# 5. Смена Shell на Fish
+sudo chsh -s /usr/bin/fish \$USER
 
-# 5. Настройка путей Fish (для тех команд, что мы ставили)
-# Используем bash-синтаксис, так как скрипт запускается через bash
+# 6. Настройка путей
 fish -c 'fish_add_path ~/.local/bin ~/.npm-global/bin'
+pip install catt --break-system-packages
 
-# 6. Доустановка Python-инструментов
-pip install catt --break-system-packages --no-warn-script-location
-
-echo '---------------------------------------------------'
-echo 'ГОТОВО! Система полностью клонирована.'
-echo 'Выйди из системы (Super+M) и зайди снова.'
-echo 'Теперь у тебя будет Fish и твой Waybar.'
-echo '---------------------------------------------------'
+echo '------------------------------------------------'
+echo 'ГОТОВО! Все конфиги на месте.'
+echo 'Перезагрузи Hyprland (Super+M).'
+echo '------------------------------------------------'
+" > ~/my-dotfiles/install.sh
